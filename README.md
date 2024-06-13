@@ -15,8 +15,8 @@ R_{preform, outside}^{3}(\phi) - R_{preform, inside}^{3}(\phi) = R_{cavity}^{3}(
 v(\phi)=C \left ( 1- \frac{3cos^{2}(\phi)-1} {3cos^{2}(\phi_{cnt})-1} \right )
 ```
 Further transformation can be made when using/assuming that:
-* Contact angle $\phi_{cnt}$ is 90° (For the segment at an angle of 90°, contact to the wall is assumed)
-* Segment angle $\phi$ is small (segment is far away from part of the preform already touching the wall)
+* The 'global variable' contact angle $\phi_{cnt}$ is 90° (For the segment at an angle of 90°, contact to the wall is assumed)
+* The 'local per-segment variable' $\phi$ is small (segment is far away from part of the preform already touching the wall)
 * $v(\phi)={u(\phi, R)} \cdot {R^{2}}$ (eq. 5.4.8)
 * $u(\phi,R) = \frac{dR}{dt}$ (eq. 5.4.1)
   
@@ -41,6 +41,14 @@ In practical terms, this might mean:
 
 ## Contact angle stuff
 In simple terms, the big 'cosine term' on the left causes velocity to decrease in proximity to the contact angle.
+
+Once the outer radius of a segment reaches the mould cavity, the 'global variable' contact angle $\phi_{cnt}$ must be updated. The angle of the touching segment becomes the new contact angle.
+
+## Generalisation of mass balance to non-spherical flows
+* We ought to set up a simple potential flow problem (using the boundary element method, perhaps) with the preform as the inlet and the mould cavity as the outlet.
+* Flow should be incompressible, laminar and steady-state and driven by a fixed volumetric input stream.
+* Along the flow lines generated, we track a passive scalar representing wall thickness
+* Where flow lines "spread" out (which is equivalent to decreases in flow speed on account of mass/volume conservation and can thus be detected by negative rates of elongation), the scalar is decremented.
 
 
 ## Literature
