@@ -1,1 +1,49 @@
-# analyticalModelsForThermoforming
+
+## Determination based on mass balance (Equation 5.4.6 from [1])
+
+```math
+R_{preform, outside}^{3}(\phi) - R_{preform, inside}^{3}(\phi) = R_{cavity}^{3}(\phi) - R_{part, inside}^{3} (\phi)
+```
+* Applicable to a blowing process that is spherical (i.e. preform moves both 'down' and 'out"; part and preform have rotational symmetry around the vertical axis)
+* $\phi$ is the angle between 
+   * the line connecting the coordinate origin to the segement under consideration
+   * and the vertical axis
+* Wall thickness of part and preform  is to be calculated from the differences in radii
+
+## Descriptive formula w.r.t to time and viscosity (Equation 5.4.26 from [1])
+```math
+v(\phi)=C \left ( 1- \frac{3cos^{2}(\phi)-1} {3cos^{2}(\phi_{cnt})-1} \right )
+```
+Further transformation can be made when using/assuming that:
+* Contact angle $\phi_{cnt}$ is 90° (For the segment at an angle of 90°, contact to the wall is assumed)
+* Segment angle $\phi$ is small (segment is far away from part of the preform already touching the wall)
+* $v(\phi)={u(\phi, R)} \cdot {R^{2}}$ (eq. 5.4.8)
+* $u(\phi,R) = \frac{dR}{dt}$ (eq. 5.4.1)
+  
+which then yields
+
+```math
+\frac{dR}{dt} = 3\frac{C}{R^{2}}
+```
+The presence of R² in the divisor means that large radii grow more slowly, causing smaller radii to 'catch up' and shrink the wall thickness.
+
+## What's C?
+
+C describes relation between blowing pressure applied and preform viscosity for any segment. High pressures or low viscosites raise C and vice versa. 
+
+To more realistically model thermoplastic materials, two factors must be described:
+* Softening with higher strain (hyperelastic behaviour)
+* Hardening with higher strain rates (visoelastic behaviour)
+
+In practical terms, this might mean:
+* Evaluate the thickness (= radius difference). On account of volume/mass conservation, thinner segments have been subjected to more biaxial stretch. A suitable function should now raise C as thickness decreases.
+* Also evaluate the evolution of the thickness in time. Another suitable function should then lower C proprotional to the strain rate (which for our purpose is directly linked to the rate at which the thickness shrinks).
+
+## Contact angle stuff
+In simple terms, the big 'cosine term' on the left causes velocity to decrease in proximity to the contact angle.
+
+
+## Literature
+[1] Groot, J.: Numerical shape optimisation in blow moulding, Technische Universiteit Eindhoven, 2011 — DOI: 10.6100/IR709254
+
+[2] Groot, J. a. W. M. ; Giannopapa, C. G. ; Mattheij, R. M. M.: Numerical Optimisation of Blowing Glass Parison Shapes. American Society of Mechanical Engineers Digital Collection, 2010, p. 637–646 - DOI: 10.1115/PVP2009-77946
