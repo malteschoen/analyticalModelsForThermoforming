@@ -1,14 +1,17 @@
-
-## Determination based on mass balance (Equation 5.4.6 from [1])
+## Determination based on mass balance between initial and final state (Equation 5.4.6 from [1])
 
 ```math
 R_{preform, outside}^{3}(\phi) - R_{preform, inside}^{3}(\phi) = R_{cavity}^{3}(\phi) - R_{part, inside}^{3} (\phi)
 ```
-* Applicable to a blowing process that is spherical (i.e. preform moves both 'down' and 'out"; part and preform have rotational symmetry around the vertical axis)
+* Applicable to a blowing process that is (mostly) spherically biaxial (i.e. preform moves both 'down' and 'out"
+* Target article and preform must have rotational symmetry around the vertical axis -hence suitable for bottles (blow moulding) and cups (thermoforming), not for suitcases..
+* Results only really make sense if coordinate origin sits on the axis of rotational symmetry (duh) and equidistant-ish from points making up final article
 * $\phi$ is the angle between 
-   * the line connecting the coordinate origin to the segement under consideration
+   * the line connecting the coordinate origin to the segment currently under consideration
    * and the vertical axis
-* Wall thickness of part and preform  is to be calculated from the differences in radii
+* Each segment of mass has one $\phi$ and vice versa. Mass is not transferred to other segments, merely distributed differenly in a segment (initially: thick-walled segment of small radius, finally: thin-walled segment of big radius - image a walnut being blow up like a rubber balloon)
+* Wall thickness of target article and preform are calculated from the differences in radii
+
 
 ## Descriptive formula w.r.t to time and viscosity (Equation 5.4.26 from [1])
 ```math
@@ -33,10 +36,10 @@ C describes relation between blowing pressure applied and preform viscosity for 
 
 To more realistically model thermoplastic materials, two factors must be described:
 * Softening with higher strain (hyperelastic behaviour)
-* Hardening with higher strain rates (visoelastic behaviour)
+* Hardening with higher strain rates (viscoelastic behaviour)
 
 In practical terms, this might mean:
-* Evaluate the thickness (= radius difference). On account of volume/mass conservation, thinner segments have been subjected to more biaxial stretch. A suitable function should now raise C as thickness decreases.
+* Evaluate the thickness (= radius difference on this angle). On account of volume/mass conservation, thinner segments have been subjected to more biaxial stretch. A suitable function should now raise C as thickness decreases.
 * Also evaluate the evolution of the thickness in time. Another suitable function should then lower C proprotional to the strain rate (which for our purpose is directly linked to the rate at which the thickness shrinks).
 
 ## Contact angle stuff
@@ -44,7 +47,7 @@ In simple terms, the big 'cosine term' on the left causes velocity to decrease i
 
 Once the outer radius of a segment reaches the mould cavity, the 'global variable' contact angle $\phi_{cnt}$ must be updated. The angle of the touching segment becomes the new contact angle.
 
-## Generalisation of mass balance to non-spherical flows
+## Generalisation of mass balance to non-spherical flows (not relevant for IKV)
 * We ought to set up a simple potential flow problem (using the boundary element method, perhaps) with the preform as the inlet and the mould cavity as the outlet.
 * Flow should be incompressible, laminar and steady-state and driven by a fixed volumetric input stream.
 * Along the flow lines generated, we track a passive scalar representing wall thickness
